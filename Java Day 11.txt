@@ -1,0 +1,83 @@
+(1)Single Inheritance
+
+class Emp
+{
+public void displayEmp()
+{
+System.out.println("From Emp");
+}
+}
+class Manager extends Emp
+{
+public void displayMan()
+{
+System.out.println("From Manager");
+}
+}
+class Main
+{
+public static void main(String args[])
+{
+Manager m=new Manager();
+m.displayEmp();
+m.displayMan();
+}
+}
+
+(2) Multilevel Inheritance
+
+class Emp{
+    public void displayEmp(){
+        System.out.println("From emp");
+    }
+}
+class Manager extends Emp{
+    public void displayMan(){
+        System.out.println("From manager");
+    }
+}
+class Client extends Manager{
+    void displayClient(){
+        System.out.println("Client Address");
+    }
+}
+class Main{
+    public static void main(String[] args){
+        Client m=new Client();
+        m.displayEmp();
+        m.displayMan();
+        m.displayClient();
+    }
+}
+
+(3) Hierarichal Inheritance
+
+class Emp{
+    public void displayEmp(){
+        System.out.println("From emp");
+    }
+}
+class Manager extends Emp{
+    public void displayMan(){
+        System.out.println("From manager");
+    }
+}
+class Client extends Emp{
+    void displayClient(){
+        System.out.println("Client Address");
+    }
+}
+class Main{
+    public static void main(String[] args){
+        Client c=new Client();
+        c.displayEmp();
+        c.displayClient();
+        
+        Manager m=new Manager();
+        m.displayEmp();
+        m.displayMan();
+       
+    }
+}
+
+

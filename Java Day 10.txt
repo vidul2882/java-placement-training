@@ -1,0 +1,541 @@
+(1) Normal Standard Class Example Program
+
+import java.util.*;
+class Emp{
+    void display(){
+        System.out.println("From Method");
+    }
+}
+public class Main{
+    	public static void main(String[] args){
+    	    Scanner sc=new Scanner(System.in);
+    	    Emp e=new Emp();
+    	    e.display();
+    	}
+}
+
+(2)Abstract Class 
+
+import java.util.*;
+abstract class Emp{
+    void display(){
+        System.out.println("From Method");
+    }
+}
+class Manager extends Emp{
+    
+
+}
+public class Main{
+    	public static void main(String[] args){
+    	    Scanner sc=new Scanner(System.in);
+    	    Manager e=new Manager();
+    	    e.display();
+    	}
+}
+
+(3) Final Class
+
+import java.util.*;
+final class Emp{
+    void display(){
+        System.out.println("From Method");
+    }
+}
+public class Main{
+    	public static void main(String[] args){
+    	    Scanner sc=new Scanner(System.in);
+    	    Emp e=new Emp();
+    	    e.display();
+    	}
+}
+
+
+(4)Singleton Class
+
+import java.util.*;
+class Emp{
+    private static Emp e=new Emp();//creating reference
+    public static Emp getReference()//Emp is a return type-it can return object/reference variable
+    {
+        System.out.println("Reference:" +e);
+        return e;
+    }
+    protected static void method(String dept){
+        System.out.println("Method for Singleton:" +dept);
+    }
+}
+public class Main{
+    	public static void main(String[] args){
+    	    Emp e= Emp.getReference();
+    	    e.method("Sales Dept");
+    	    Emp e1= Emp.getReference();
+    	    e1.method("Purchase Dept");
+    	    
+    	    
+    	    
+    	}
+}
+
+
+(5)Anonymous Class
+
+import java.util.*;
+class Emp{
+    void method(){
+        System.out.println("From Anonymous Class");
+    }
+}
+public class Main{
+    public static void main(String[] args){
+        new Emp().method();//No need to create reference variable.but can use only once.
+    } 
+}
+
+(6)Nested Class
+
+import java.util.*;
+class Dept //Nested Class-Dept-Outer class
+{
+    private class stu //Inner class
+    {
+        public void print(){
+    
+        System.out.println("Student Details");
+        }
+        
+    }
+    void display_stu(){
+        stu s=new stu();
+        s.print();
+    }
+}
+public class Main{
+    public static void main(String[] args){
+        Dept d=new Dept();
+        d.display_stu();
+        
+    } 
+}
+
+(7)Nested Class
+
+import java.util.*;
+class Dept 
+{
+    private static String msg="Static msg";
+     private String msg1="Non Static and Static msg";
+     public static class Manager//static inner class
+     {
+         public void printMessage(){
+             System.out.println(msg+" from Manager");
+             System.out.println(msg1+" from Manager");//error-non-static variable msg1 cannot be referenced from a static context
+         }
+     }
+     public class Emp//concrete inner class
+     {
+         public void display(){
+              System.out.println(msg+" from Emp");
+               System.out.println(msg1+" from Emp");
+             
+         }
+     }
+}
+    
+public class Main{
+    public static void main(String[] args){
+        //Emp.getReference of singleton example
+        Dept.Manager m=new Dept.Manager();
+        m.printMessage();
+        
+        Dept d=new Dept();
+        Dept.Emp e=d.new Emp();
+        e.display();
+        
+    } 
+}
+
+
+1) Nested static class doesn’t need reference of Outer class,
+ but Non-static nested class or Inner class requires Outer class reference.
+
+2) Non-static nested class can access both static and non-static members of Outer class. 
+A static class cannot access non-static members of the Outer class. 
+It can access only static members of Outer class.
+
+
+(8)Final Variable Example Program
+
+public class Main{
+    public static void main(String[] args){
+      final int a=8;
+      System.out.println("a is:"+a);
+              
+    } 
+}
+
+
+(9)Packages Example
+
+package zoho;
+
+public class Tech {
+    public void display() {
+        System.out.println("Java lang");
+        System.out.println("Python lang");
+    }
+}
+
+import zoho.Tech;
+class Main{
+public static void main(String args[]){
+Tech t=new Tech();
+t.display();
+}
+}
+
+(10)Access Specifier-Same class
+
+class A {
+    int def1 = 100;
+    private int pri1 = 100;
+    protected int pro1 = 100;
+    public int pub1 = 100;
+
+    void displayA() {
+        System.out.println("Default: " + def1);
+        System.out.println("Private: " + pri1);
+        System.out.println("Protected: " + pro1);
+        System.out.println("Public: " + pub1);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        A a = new A();
+        a.displayA();
+    }
+}
+
+(11) Access Specifier-Same package sub class
+
+class A {
+    int def1 = 100;
+    private int pri1 = 100;
+    protected int pro1 = 100;
+    public int pub1 = 100;
+
+    void displayA() {
+        System.out.println("Default: " + def1);
+        System.out.println("Private: " + pri1);
+        System.out.println("Protected: " + pro1);
+        System.out.println("Public: " + pub1);
+    }
+}
+class B extends A{
+    void displayB() {
+        System.out.println("Default: " + def1);
+        System.out.println("Private: " + pri1);
+        System.out.println("Protected: " + pro1);
+        System.out.println("Public: " + pub1);
+    }
+    
+}
+
+public class Main {
+    public static void main(String[] args) {
+        A a = new A();
+        a.displayA();
+        B b=new B();
+        b.displayB();
+    }
+}
+
+
+(12)Access Specifier-Same package non-sub class
+
+class A {
+    int def1 = 100;
+    private int pri1 = 100;
+    protected int pro1 = 100;
+    public int pub1 = 100;
+
+    void displayA() {
+        System.out.println("Default: " + def1);
+        //System.out.println("Private: " + pri1);
+        System.out.println("Protected: " + pro1);
+        System.out.println("Public: " + pub1);
+    }
+}
+class B extends A{
+    void displayB() {
+        System.out.println("Default: " + def1);
+        //System.out.println("Private: " + pri1);
+        System.out.println("Protected: " + pro1);
+        System.out.println("Public: " + pub1);
+    }
+    
+}
+class C{
+    void displayC() {
+        A obja=new A();
+        System.out.println("Default: " + obja.def1);
+        //System.out.println("Private: " + pri1);
+        System.out.println("Protected: " + obja.pro1);
+        System.out.println("Public: " + obja.pub1);
+    }
+    
+}
+
+public class Main {
+    public static void main(String[] args) {
+        A a = new A();
+        a.displayA();
+        B b=new B();
+        b.displayB();
+        C c=new C();
+        c.displayC();
+    }
+}
+
+(13)Access Specifier-different package sub class
+
+package pack1;
+public class D {
+    int def12= 100;
+   // private int pri2 = 100;
+    protected int pro2 = 100;
+    public int pub2 = 100;
+
+
+}
+
+import pack1.D;
+class A {
+    int def1 = 100;
+    private int pri1 = 100;
+    protected int pro1 = 100;
+    public int pub1 = 100;
+
+    void displayA() {
+        System.out.println("Default: " + def1);
+        //System.out.println("Private: " + pri1);
+        System.out.println("Protected: " + pro1);
+        System.out.println("Public: " + pub1);
+    }
+}
+class B extends A{
+    void displayB() {
+        System.out.println("Default: " + def1);
+        //System.out.println("Private: " + pri1);
+        System.out.println("Protected: " + pro1);
+        System.out.println("Public: " + pub1);
+    }
+    
+}
+class C{
+    void displayC() {
+        A obja=new A();
+        System.out.println("Default: " + obja.def1);
+        //System.out.println("Private: " + pri1);
+        System.out.println("Protected: " + obja.pro1);
+        System.out.println("Public: " + obja.pub1);
+    }
+    
+}
+class E extends D{
+    void displayE() {
+        //System.out.println("Default: " + def2);
+        //System.out.println("Private: " + pri2);
+        System.out.println("Protected: " + pro2);
+        System.out.println("Public: " + pub2);
+    }
+    
+}
+
+public class AS {
+    public static void main(String[] args) {
+        A a = new A();
+        a.displayA();
+        B b=new B();
+        b.displayB();
+        C c=new C();
+        c.displayC();
+        E e=new E();
+        e.displayE();
+    }
+}
+
+
+(14)Access Specifier-different package non-sub class
+
+package pack1;
+public class D {
+    int def12= 100;
+   // private int pri2 = 100;
+    protected int pro2 = 100;
+    public int pub2 = 100;
+
+
+}
+
+import pack1.D;
+class A {
+    int def1 = 100;
+    private int pri1 = 100;
+    protected int pro1 = 100;
+    public int pub1 = 100;
+
+    void displayA() {
+        System.out.println("Default: " + def1);
+        //System.out.println("Private: " + pri1);
+        System.out.println("Protected: " + pro1);
+        System.out.println("Public: " + pub1);
+    }
+}
+class B extends A{
+    void displayB() {
+        System.out.println("Default: " + def1);
+        //System.out.println("Private: " + pri1);
+        System.out.println("Protected: " + pro1);
+        System.out.println("Public: " + pub1);
+    }
+    
+}
+class C{
+    void displayC() {
+        A obja=new A();
+        System.out.println("Default: " + obja.def1);
+        //System.out.println("Private: " + pri1);
+        System.out.println("Protected: " + obja.pro1);
+        System.out.println("Public: " + obja.pub1);
+    }
+    
+}
+class E extends D{
+    void displayE() {
+        //System.out.println("Default: " + def2);
+        //System.out.println("Private: " + pri2);
+        System.out.println("Protected: " + pro2);
+        System.out.println("Public: " + pub2);
+    }
+    
+}
+class F{
+    void displayF() {
+        D objd=new D();
+        //System.out.println("Default: " + objd.def2);
+        //System.out.println("Private: " + pri2);
+        //System.out.println("Protected: " + objd.pro2);
+        System.out.println("Public: " + objd.pub2);
+    }
+    
+}
+
+
+public class AS {
+    public static void main(String[] args) {
+        A a = new A();
+        a.displayA();
+        B b=new B();
+        b.displayB();
+        C c=new C();
+        c.displayC();
+        E e=new E();
+        e.displayE();
+        F f=new F();
+        f.displayF();
+
+    }
+}
+
+
+(15)Getter and Setter Method
+
+class Student{
+    private String name;
+    private int age;
+    public String getName(){
+        return name;
+    }
+    public void setName(String name){
+        this.name=name;
+    }
+    public int getAge(){
+        return age;
+    }
+    public void setAge(int age){
+        this.age=age;
+    }
+    
+}
+class Main{
+    public static void main (String[]args){
+        Student s=new Student();
+        s.setName(" Harinisree");
+        s.setAge(19);
+        System.out.println("Name is:" +s.getName());
+        System.out.println("Age is: " +s.getAge());
+    }
+}
+
+(16)  Getter and Setter for Students 
+
+import java.util.*;
+class Student
+{
+private String name;
+private int age;
+public String getName() {
+return name;
+}
+public void setName(String name) {
+this.name = name;
+}
+public int getAge() {
+return age;
+}
+public void setAge(int age) {
+this.age = age;
+}
+}
+class Main 
+{
+public static void main(String args[])
+{
+Scanner sc=new Scanner(System.in);
+System.out.print("Enter No : ");
+int a=sc.nextInt();
+Student stu[]=new Student[a];
+sc.nextLine();
+for(int i=0;i<a;i++){
+System.out.print("\nEnter Name : ");
+String name=sc.nextLine();
+System.out.print("Enter Age : ");
+int age=sc.nextInt();
+sc.nextLine();
+stu[i]=new Student();
+stu[i].setName(name);
+stu[i].setAge(age);
+}
+for(int i=0;i<a;i++){
+System.out.println("Name is: " + stu[i].getName());
+System.out.println("Age is: " + stu[i].getAge());
+}
+}
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,317 @@
+(1)Method Overloading 
+
+class Emp{
+    String name;
+    int sal,regno;
+    public void display(){
+        System.out.println("From Default Function");
+    }
+    public void display(String name){
+        this.name=name;
+        
+    }
+    public void display(int regno,int sal){
+        this.regno=regno;
+        this.sal=sal;
+        System.out.println("Reg no:" +this.regno);
+        System.out.println("Name:" +this.name);
+        System.out.println("Salary:" +this.sal);
+        
+    }
+}
+
+public class Main
+{
+	public static void main(String[] args) {
+	   Emp e=new Emp();
+	   e.display();
+	   e.display("ABC");
+	   e.display(4019,800000);
+		
+	}
+}
+
+(2)Static Function Overloading 
+
+class Emp{
+    static String name;
+    static int sal,regno;
+    static void display(){
+        System.out.println("From Default Static Function");
+    }
+    static void display(String name){
+        Emp.name=name;
+        
+    }
+    static void display(int regno,int sal){
+        Emp.regno=regno;
+        Emp.sal=sal;
+        System.out.println("Reg no:" +regno);
+        System.out.println("Name:" +name);
+        System.out.println("Salary:" +sal)
+        ;
+    }
+}
+
+public class Main
+{
+	public static void main(String[] args) {
+	  
+	   Emp.display();
+	   Emp.display("Hathaka");
+	   Emp.display(4019,800000);
+		
+	}
+}
+
+(3) Constructor Overloading
+
+class Emp{
+    String name;
+    int sal,regno;
+    public Emp(){
+        System.out.println("From Default Static Function");
+    }
+
+    public Emp(String name){
+        this.name=name;
+        System.out.println("Name:" +name);
+        
+    }
+    public Emp(int regno,int sal){
+        this.regno=regno;
+        this .sal=sal;
+        System.out.println("Reg no:" +regno);
+        System.out.println("Salary:" +sal);
+    }
+}
+
+public class Main
+{
+	public static void main(String[] args) {
+	   Emp e=new Emp();
+	   e=new Emp("Hathaka");
+	   e=new Emp(4019,800000);
+		
+	}
+}
+
+(4)Method Overriding
+
+class Emp{
+    String Empname;
+    void display(){
+         System.out.println("Employee Name:" +Empname);
+        
+    }
+}
+class Manager extends Emp{
+    String Manname;
+    void display(){
+        System.out.println("Employee Name:" +Empname);
+        System.out.println("Manager Name:"+Manname);
+    }
+}
+
+public class Main
+{
+	public static void main(String[] args) {
+	    Manager m=new Manager();
+	    m.Empname="Hathaka";
+	    m.Manname="Thahaka";
+	    m.display();
+	   
+		
+	}
+}
+
+(5)Overriding with annotation and super keyword
+
+class Emp{
+    String Empname;
+    void display(){
+         System.out.println("Employee Name:" +Empname);
+        
+    }
+}
+class Manager extends Emp{
+    String Manname;
+    @Override
+    void display(){
+        super.display();//Calls parent class display
+        System.out.println("Manager Name:"+Manname);
+    }
+}
+
+public class Main
+{
+	public static void main(String[] args) {
+	    Manager m=new Manager();
+	    m.Empname="Hathaka";
+	    m.Manname="Thahaka";
+	    m.display();
+	   
+		
+	}
+}
+
+(6)Constructor in Inheritance
+
+class Emp{
+    String Empname;
+    public Emp(){
+         System.out.println("From base class Constructor");
+        
+    }
+}
+class Manager extends Emp{
+     public Manager(){
+        
+        System.out.println("Sub class Constructor");
+    }
+}
+
+public class Main
+{
+	public static void main(String[] args) {
+	    Manager m=new Manager();
+	 
+	   }
+}
+
+(7) Super Method
+
+class Emp{
+    String name;
+    public Emp(String name){
+        this.name=name;
+         
+        
+    }
+}
+class Manager extends Emp{
+    String mname;
+     public Manager(String ename,String mname){
+         super(ename);
+         this.mname=mname;
+        System.out.println("Emp Name:"+name);
+        System.out.println("Manager Name:"+mname);
+    }
+}
+
+public class Main
+{
+	public static void main(String[] args) {
+	    Manager m=new Manager("ABC","XYZ");
+	   
+	 
+	   }
+}
+
+(8) Instanceof Example Program
+
+class A{int i,j;}
+class B{int i,j;}
+class C extends A{int k;}
+class Main{
+    public static void main(String[] args){
+        A a=new A();
+        B b=new B();
+        C c=new C();
+        if(a instanceof A){
+            System.out.println("a is the instance of A");
+        }if(b instanceof B){
+            System.out.println("b is the instance of B");
+        }
+        if(c instanceof C){
+            System.out.println("c is the instance of C");
+        }if(c instanceof A){
+            System.out.println("c can be cast to A");
+           
+        }
+        if(a instanceof C){
+            System.out.println("a can be cast to C");
+        }else{
+            System.out.println("a cannot be cast to C");
+        }System.out.println();
+    }
+}
+
+
+(9) toString Override Method
+
+class Test{
+    public String toString()//if we put small letter s ,it will return the reference of an address
+    {
+        String s="This is from Test Classes";
+        return s;
+    }
+}
+public class Main{
+    public static void main(String[] args){
+        Test t=new Test();
+        System.out.println(t);
+    }
+}   
+
+
+(10)copy an array values / elements by assigning and clone method
+
+public class Main{
+    public static void main(String[] args){
+        int arr1[]={10,20,30,40,50};
+        int arr2[]=arr1;//by assigning
+        int arr3[]=arr2.clone();//using clone Method
+        System.out.println("Ref of arr1:"+arr1);
+         System.out.println("Ref of arr2:"+arr2);
+          System.out.println("Ref of arr3:"+arr3);
+          
+          System.out.println("");
+          for(int i1:arr1){
+              System.out.print(" "+i1);
+          }
+          System.out.println("");
+          for(int i2:arr2){
+              System.out.print(" "+i2);
+          }
+          System.out.println("");
+          for(int i3:arr3){
+              System.out.print(" "+i3);
+          }
+    }
+} 
+
+(11)copy an array values / elements by System.arraycopy Method
+
+public class Main{
+    public static void main(String[] args){
+        int arr1[]={10,20,30,40,50};
+        int hold[]={100,90,80,70,60,50,40,30,20,10};
+        //System.arraycopy(source array,source array index,target array,target array index,number of element)
+        System.arraycopy(arr1,0,hold,0,arr1.length);
+        System.out.println("");
+        for(int i:hold){
+            System.out.print(" "+i);
+        }
+    }
+}  
+
+
+(12)
+
+public class Main{
+    public static void main(String[] args){
+        int arr1[]={10,20,30,40,50};
+        int hold[]={100,90,80,70,60,50,40,30,20,10};
+        //System.arraycopy(source array,source array index,target array,target array index,number of element)
+        System.arraycopy(arr1,0,hold,arr1.length,arr1.length);
+        System.out.println("");
+        for(int i:hold){
+            System.out.print(" "+i);
+        }
+    }
+}
+
+output:
+ 100 90 80 70 60 10 20 30 40 50                                                                                                      
+

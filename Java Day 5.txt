@@ -1,0 +1,251 @@
+(1)DefaultMatrixValue
+
+import java.util.Scanner;
+public class DefaultMatrixValue{
+    public static void main (String[] args){
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter no:");
+        int n=sc.nextInt();
+        int matrix[][]=new int[n][n];
+        int r,c;
+        //dispaly matrix
+        for(int i=0;i<n;i++){
+            for(int j=0;j<n;j++){
+                System.out.print(matrix[i][j] +" ");
+                
+            }
+            System.out.println();
+            
+        }
+    }
+}
+
+(2)FillTopRows
+
+mport java.util.Scanner;
+public class FillTopRows{
+    public static void main (String[] args){
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter no:");
+        int n=sc.nextInt();
+        int matrix[][]=new int[n][n];
+        int r,c,num=1;
+        for(r=0;r<(n+1)/2;r++){
+            for(c=r;c<(n-r);c++){
+                matrix[r][c]=num++;
+            }
+        }
+        for(int i=0;i<n;i++){
+            for(int j=0;j<n;j++){
+                System.out.print(matrix[i][j] +" ");
+                
+            }
+            System.out.println();
+            
+        }
+    }
+}
+
+(3) fill last columm
+import java.util.Scanner;
+public class FillTopRows{
+    public static void main (String[] args){
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter no:");
+        int n=sc.nextInt();
+        int matrix[][]=new int[n][n];
+        int r,c,num=1;
+        for(r=0;r<(n+1)/2;r++){
+            for(c=r;c<(n-r);c++){
+                matrix[r][c]=num++;
+            }
+            for(c=r+1;c<(n-r);c++){
+                matrix[c][n-r-1]=num++;//fill last column
+            }
+            
+        }
+        for(int i=0;i<n;i++){
+            for(int j=0;j<n;j++){
+                System.out.print(matrix[i][j] +"\t");
+                
+            }
+            System.out.println("\n");
+            
+        }
+    }
+}
+
+(4)TCS Interveiew Question(Sprial Matrix)
+import java.util.Scanner;
+public class FillTopRows{
+    public static void main (String[] args){
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter no:");
+        int n=sc.nextInt();
+        int matrix[][]=new int[n][n];
+        int r,c,num=1;
+        for(r=0;r<(n+1)/2;r++){
+            for(c=r;c<(n-r);c++){
+                matrix[r][c]=num++;
+            }
+            for(c=r+1;c<(n-r);c++){
+                matrix[c][n-r-1]=num++;//fill last column
+            }
+            for(c=n-r-2;c>=r;c--){
+                matrix[n-r-1][c]=num++;//fill last rows
+            }
+            for(c=n-r-2;c>r;c--){
+                matrix[c][r]=num++;//fill first column
+            }
+            
+            
+        }
+        for(int i=0;i<n;i++){
+            for(int j=0;j<n;j++){
+                System.out.print(matrix[i][j] +"\t");
+                
+            }
+            System.out.println("\n");
+            
+        }
+    }
+}
+
+
+(5)Fill Matrix
+
+import java.util.Scanner;
+public class FillMatrix{
+    public static void main (String[] args){
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter no:");
+        int n=sc.nextInt();
+        int pp=1;
+        int matrix[][]=new int[n][n];
+        int r,c,num=1;
+        for(r=0;r<(n+1)/2;r++){
+            for(c=r;c<(n-r);c++){
+                matrix[r][c]=num++;
+            }
+            for(c=r+1;c<(n-r);c++){
+                matrix[c][n-r-1]=num++;//fill last column
+            }
+            for(c=n-r-2;c>=r;c--){
+                matrix[n-r-1][c]=num++;//fill last rows
+            }
+            for(c=n-r-2;c>r;c--){
+                matrix[c][r]=num++;//fill last rows
+            }
+           
+           
+        }
+        System.out.println("(0,0)");
+        for(int i=0;i<n;i++){
+            for(int j=0;j<n;j++){
+                if(matrix[i][j]%11==0){
+                    pp++;
+                    System.out.println("("+i+","+j+")");
+                }
+               
+            }
+           
+        }
+        System.out.println("Total powerpoints:"+pp);
+        for(int i=0;i<n;i++){
+            for(int j=0;j<n;j++){
+                System.out.print(matrix[i][j] +"\t");
+               
+            }
+            System.out.println("\n");
+           
+        }
+
+    }
+}
+
+(6) Strings
+
+import java.util.Scanner;
+public class Strings{
+    public static void main (String[] args){
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter Name in capital:");
+        String n=sc.next();
+        System.out.println(n.toUpperCase());
+        System.out.println(n.toLowerCase());
+        
+    }
+}
+
+(7) Print Three names
+import java.util.Scanner;
+public class Strings{
+    public static void main (String[] args){
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter No:");
+        int no=sc.nextInt();
+        String NameList[]=new String[no];
+        for(int i=0;i<no;i++){
+        System.out.print("Enter Name:" +(i+1)+":");
+        NameList[i]=sc.next();
+        }
+        for(int i=0;i<no;i++){
+            System.out.println("Name"+(i+1)+":" +NameList[i]);
+        }
+        
+        
+        
+    }
+}
+
+
+(8)String Functions
+import java.util.Scanner; 
+class Strings
+{
+public static void main(String args[])// Step 1
+{  
+Scanner sc=new Scanner(System.in);   
+String ename="  Vijaya Nagarajan ";
+String company="Zoho";
+String email="vijaya@zoho.com";
+String password="Java@123";
+String msg="Welcome to Zoho Corporation";
+String fileName="Resume.pdf";
+System.out.println("Length:" +ename.length());
+System.out.println("Length:" +ename.trim().length());
+ename=ename.trim();
+System.out.println("Length:" +ename.trim().charAt(ename.length()-1));
+System.out.println("Substring 1:" +email.substring(7));
+System.out.println("Substring 2:" +email.substring(7,11));
+System.out.println("Substring 3:" +email.substring(7,email.length()));
+System.out.println("Starts with?:" +msg.startsWith("We"));
+System.out.println("Ends with?:" +fileName.endsWith("pdf"));
+System.out.println("------String Comparison--------");
+System.out.println(password=="Java@123");
+System.out.println(password.equals("Java@123"));
+System.out.println(password.equals("java@123"));
+System.out.println(password.equalsIgnoreCase("java@123"));
+System.out.println(email.replace("zoho","gmail"));
+String ipaddress="120.01.01.155";
+System.out.println(ipaddress.replace(".",","));
+System.out.println(email.indexOf("@"));
+System.out.println(company.concat(" Pvt Ltd"));
+}
+}
+
+(9) 
+import java.util.Scanner; 
+class Strings
+{
+public static void main(String args[])// Step 1
+{  
+Scanner sc=new Scanner(System.in);   
+String company="Zoho";
+char ch[]=company.toCharArray();
+for(char c:ch){
+    System.out.print("Harinisree ".repeat(100));
+}
+
+}
+}    

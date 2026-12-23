@@ -1,0 +1,287 @@
+(1)
+public class Main
+{
+	public static void main(String[] args) {
+		//Scanner sc = new Scanner(System.in);
+		System.out.println(Integer.sum(10,20));
+		System.out.println(Integer.max(10,20));
+		System.out.println(Integer.min(10,20));
+		
+		
+	}
+}
+
+
+(2) Gives the output with different datatypes(ArrayList)
+
+import java.util.*;
+public class Collections
+{
+	public static void main(String[] args) {
+		Scanner sc = new Scanner(System.in);
+		ArrayList list=new ArrayList();
+		System.out.print("Enter no:");
+		int no=sc.nextInt();
+		for(int i=1;i<=no;i++){
+		    System.out.print("Enter Elements"+i+":");
+		    list.add(sc.next());
+		}
+	     for(Object o:list)
+	       System.out.println(o.toString());
+		
+		
+		
+	}
+}
+
+(3) HashSet-Does not allow duplicate elements.
+
+import java.util.*;
+public class Collections
+{
+	public static void main(String[] args) {
+		Scanner sc = new Scanner(System.in);
+		HashSet list=new HashSet();
+		System.out.print("Enter no:");
+		int no=sc.nextInt();
+		for(int i=1;i<=no;i++){
+		    System.out.print("Enter Elements"+i+":");
+		    list.add(sc.next());
+		}
+	     for(Object o:list)
+	       System.out.println(o.toString());
+		
+		
+		
+	}
+}
+
+(4)Gives the output with Integer(ArrayList)
+
+import java.util.*;
+public class Collections
+{
+	public static void main(String[] args) {
+		Scanner sc = new Scanner(System.in);
+		ArrayList<Integer> list=new ArrayList<>();
+		System.out.print("Enter no:");
+		int no=sc.nextInt();
+		for(int i=1;i<=no;i++){
+		    System.out.print("Enter Elements"+i+":");
+		    list.add(sc.nextInt());
+		}
+	     for(Object o:list)
+	       System.out.println(o.toString());
+		
+		
+		
+	}
+}
+
+
+(5)Gives the output with Integer,String Separate(ArrayList)
+
+import java.util.*;
+public class Collections
+{
+	public static void main(String[] args) {
+		Scanner sc = new Scanner(System.in);
+		ArrayList<Integer> list=new ArrayList<>();
+		System.out.print("Enter no:");
+		int no=sc.nextInt();
+		for(int i=1;i<=no;i++){
+		    System.out.print("Enter Elements"+i+":");
+		    list.add(sc.nextInt());
+		}
+		sc.nextInt();
+		ArrayList<String> list1=new ArrayList<>();
+		System.out.print("Enter no:");
+		sc.nextInt();
+		for(int i=1;i<=no;i++){
+		    System.out.print("Enter Elements"+i+":");
+		    list1.add(sc.next());
+		}
+		List obj=new ArrayList();
+		obj.add(list);
+		obj.add(list1);
+	     for(Object o:list)
+	       System.out.println(o.toString());
+		
+		
+		
+	}
+}
+
+(6) Collection Example
+import java.util.*;
+import java.util.Collections;
+public class Collectionss
+{
+	public static void main(String[] args) {
+		Scanner sc = new Scanner(System.in);
+		
+		System.out.print("Enter no:");
+		int no=sc.nextInt();
+		
+		sc.nextInt();
+		sc.nextLine();
+		ArrayList<String> list1=new ArrayList<>();
+		
+		for(int i=1;i<=no;i++){
+		    System.out.print("Enter Name"+i+":");
+		    list1.add(sc.nextLine());
+		}
+		System.out.println("Students List:" +list1);//display list as Python list
+		System.out.println("Enter Name to remove : ");
+		list1.remove(sc.nextLine());
+		System.out.println("List after removed students:"+list1);
+		Collections.sort(list1);
+		System.out.println("List after sorted students:"+list1);
+		Collections.reverse(list1);
+		System.out.println("List after reversed students:"+list1);
+		System.out.println("Total students:"+list1.size());
+	    System.out.println("Enter index to get students:");
+	    int idx=sc.nextInt();
+		System.out.println("Searched students:"+list1.get(idx));
+	}
+
+(7) Shuffle using Collections
+
+import java.util.*;
+import java.util.Collections;
+public class Collectionss
+{
+	public static void main(String[] args) {
+		Scanner sc = new Scanner(System.in);
+		
+		System.out.print("Enter no:");
+		int no=sc.nextInt();
+		
+		sc.nextInt();
+		sc.nextLine();
+		ArrayList<String> list1=new ArrayList<>();
+		
+		for(int i=1;i<=no;i++){
+		    System.out.print("Enter Name"+i+":");
+		    list1.add(sc.nextLine());
+		}
+		System.out.println("Students List:" +list1);//display list as Python list
+		for(int i=1;i<=5;i++){
+		    Collections.shuffle(list1);
+		    System.out.println("List after Shuffle:"+list1);
+		}
+		
+	}
+} 
+
+(8) Conversion of ArrayList to Array
+import java.util.*;
+import java.util.Collections;
+public class Collectionss
+{
+	public static void main(String[] args) {
+		Scanner sc = new Scanner(System.in);
+		ArrayList<String> lst=new ArrayList<>();
+		lst.add("AA");
+		lst.add("BB");
+		lst.add("CC");
+		lst.add("DD");
+		String[]arr=new String[lst.size()];
+		lst.toArray(arr);
+		String[] s={"CC","BB","AA","DD","EE"};
+		for(String a:arr)
+		System.out.println("Name:"+a);
+   }
+}
+
+(9)HashMap
+
+import java.util.*;
+import java.util.Collections;
+public class Collectionss
+{
+	public static void main(String[] args) {
+		Scanner sc = new Scanner(System.in);
+		HashMap<Integer,String> stu=new HashMap<>();
+		stu.put(4019,"Harinisree S");
+		stu.put(4026,"Kanishka Dharini S");
+		stu.put(4055,"Thanuja S");
+		stu.put(4064,"Hathaka S");
+		stu.put(4019,"kahatha S");
+		stu.put(4019,"Thahaka S");
+		System.out.println("Student Details:" +stu);
+		System.out.println("Student Keys:" +stu.keySet());
+		System.out.println("Student Values:" +stu.values());
+		System.out.println("Contains Reg No:" +stu.containsKey(4019));
+		
+		
+	
+		
+	}
+} 
+
+(10)ArrayList using List (list of list of String)
+
+import java.util.*;
+import java.util.Collections;
+public class Collectionss
+{
+	public static void main(String[] args) {
+		Scanner sc = new Scanner(System.in);
+		List<String> csbs=new ArrayList<>();
+		csbs.add("Harinisree S");
+		csbs.add("Kanishka Dharini S");
+		csbs.add("Thanuja S");
+		csbs.add("Hathaka S");
+		csbs.add("kahatha S");
+		csbs.add("Thahaka S");
+		
+		List<String> ece=new ArrayList<>();
+		ece.add("Baavana");
+		ece.add("Rythm");
+		ece.add("Renu");
+		ece.add("Rekka");
+		System.out.println("CSBS List:" +csbs);
+		System.out.println("ECE List:" +ece);
+		List<List<String>> dept=new ArrayList<>();
+		dept.add(csbs);
+		dept.add(ece);
+		System.out.println("All List:" +dept);
+	}
+} 
+
+(11)LinkedHashSet
+import java.util.*;
+import java.util.Collections;
+public class Collectionss
+{
+	public static void main(String[] args) {
+		Scanner sc = new Scanner(System.in);
+		LinkedHashSet<String> csbs=new LinkedHashSet<>();
+		csbs.add("Harinisree S");
+		csbs.add("Kanishka Dharini S");
+		csbs.add("Thanuja S");
+		csbs.add("Hathaka S");
+		csbs.add("kahatha S");
+		csbs.add("Thahaka S");
+		csbs.add("Thanuja S");
+		System.out.println("CSBS List:" +csbs);		
+
+
+(12)LinkedList
+import java.util.*;
+import java.util.Collections;
+public class Collectionss
+{
+public static void main(String[] args) {
+Scanner sc = new Scanner(System.in);
+LinkedList<String> csbs=new LinkedList<>();
+csbs.add("Harinisree S");
+csbs.add("Kanishka Dharini S");
+csbs.add("Thanuja S");
+csbs.add("Hathaka S");
+csbs.add("kahatha S");
+csbs.add("Thahaka S");
+System.out.println("After adding names:"+csbs);
+} 
+}

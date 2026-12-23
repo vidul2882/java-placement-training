@@ -1,0 +1,275 @@
+(1)
+import java.util.*;
+public class Ascii
+{
+	public static void main(String[] args) {
+	    Scanner sc = new Scanner(System.in);
+	    System.out.println("Enter Character:");
+	    char ch = sc.next().charAt(0);
+	    int a = ch;
+	    if((a>=65) && (a<=90)){
+	        System.out.println("Capital Letter");
+	    }
+	    else if((a>=97) && (a<=122)){
+	        System.out.println("Small Letter");
+	    }
+	    else if((a>=48) && (a<=57)){
+	        System.out.println("Number");
+	    }
+	    else if(((a>=33) && (a<=47))||((a>=58) && (a<=64)) ||((a>=91) && (a<=96)) ||((a>=123) && (a<=126))) {
+	        System.out.println("Symbol");
+	    }
+	    else if(a == 32){ 
+	        System.out.println("Space Bar");
+	        
+	    }
+	    
+	    
+	   
+	
+	}
+}
+
+(2)
+import java.util.*;
+public class Condition
+{
+	public static void main(String[] args) {
+	    Scanner sc = new Scanner(System.in);
+	    int n = sc.nextInt();
+	    System.out.println("");
+	    if((n>0) && (n<10)){
+	        System.out.println("Single Digit");
+	    } 
+	    else if((n>9) && (n<100)){
+	        System.out.println("Double Digit");
+	        
+	    }
+	    else if((n>100) && (n<=999)){
+	        System.out.println("Triple Digit");
+	    }
+	    else if((n>1000) && (n<=9999)){
+	        System.out.println("Four Digit");
+	    }
+	    else{
+	        System.out.println("Out of Range");
+	    }
+	
+	}
+}
+
+(3)
+import java.util.*;
+public class Condition1
+{
+	public static void main(String[] args) {
+	    Scanner sc = new Scanner(System.in);
+	    System.out.println("Enter Character:");
+	    char ch = sc.next().charAt(0);
+	    int a = ch;
+	    switch(ch){
+	        case'a':
+	        case'e':
+	        case'i':
+	        case'o':
+	        case'u': 
+	        case'A':
+	        case'E':
+	        case'I':
+	        case'O':
+	        case'U':  
+	        System.out.println(ch+" is vowel");
+	        break;
+	    }
+	    
+	   
+	
+	}
+}
+
+
+
+(4)
+import java.util.*;
+public class Condition1
+{
+	public static void main(String[] args) {
+	    Scanner sc = new Scanner(System.in);
+	    System.out.println("Enter Month:");
+	    String s = sc.nextLine();
+	    switch(s){
+	        case "Dec","Jan","Feb":
+	            System.out.println("Winter");
+	            break;
+	        case "Mar","Apr","May":
+	            System.out.println("Summer");
+	            break; 
+	        case "June","July","August":
+	            System.out.println("Spring");
+	            break;   
+	       case "Septmber","Oct","Nov":
+	            System.out.println("Autumn");
+	            break; 
+	               
+	    }
+	        
+	    
+	   
+	
+	}
+}
+(5)
+import java.util.*;
+public class Ternary
+{
+	public static void main(String[] args) {
+	    Scanner sc = new Scanner(System.in);
+	    System.out.println("Enter a:");
+	    int a=sc.nextInt();
+	    System.out.println("Enter b:");
+	    int b=sc.nextInt();
+	    String ans=a>b?"a is big":"b is big";
+	    System.out.println("Answer:"+ans);
+	    
+	        
+	    
+	   
+	
+	}
+}
+
+(6)
+import java.util.*;
+public class Ternary
+{
+	public static void main(String[] args) {
+	    Scanner sc = new Scanner(System.in);
+	    System.out.println("Enter a:");
+	    int a=sc.nextInt();
+	    System.out.println("Enter b:");
+	    int b=sc.nextInt();
+	     System.out.println("Enter c:");
+	    int c=sc.nextInt();
+	    String ans=a>b?a>c?"a is big":"c is big":b>c?"b is big":"c is big";
+	    System.out.println("Answer:"+ans);
+	   
+	    
+	        
+	    
+	   
+	
+	}
+}
+
+(7)
+import java.util.*;
+public class Loops
+{
+	public static void main(String[] args) {
+	    Scanner sc = new Scanner(System.in);
+	    System.out.println("Enter number:");
+	    int n =sc.nextInt();
+	    for(int i=0;i<n;i++){
+	    System.out.print(i+",");
+	   }
+	}
+}
+
+(8)
+import java.util.*;
+public class Table
+{
+	public static void main(String[] args) {
+	    Scanner sc = new Scanner(System.in);
+	    System.out.println("Enter number:");
+	    int n =sc.nextInt();
+	    for(int i=1;i<n;i++){
+	        System.out.println(i+"*"+n + "=" +(i*n));
+	    
+	   }
+	}
+}
+
+(9)
+import java.util.*;
+public class Factorial
+{
+	public static void main(String[] args) {
+	    Scanner sc = new Scanner(System.in);
+	    System.out.println("Enter number:");
+	    int n =sc.nextInt();
+	    int fact=1;
+	    for(int i=1;i<=n;i++){
+	       fact =fact*i;
+	    }
+	    System.out.println(fact);
+	    
+	   
+	}
+}
+
+(10)
+import java.util.*;
+public class Fibonacci
+{
+	public static void main(String[] args) {
+	    Scanner sc = new Scanner(System.in);
+	    System.out.println("Enter number:");
+	    int n =sc.nextInt();
+	    int f1=1 ,f2=0,f3=1;
+	    for(int i=0;i<=n;i++){
+	       f3=f1+f2;
+	       f1=f2;
+	       f2=f3;
+	    System.out.println(f3+"");
+	    }
+	    
+	   
+	}
+}
+
+(11)
+import java.util.*;
+public class Armstrong
+{
+	public static void main(String[] args) {
+	    Scanner sc = new Scanner(System.in);
+	    System.out.println("Enter number:");
+	    int n =sc.nextInt();
+	    int rem=0,sum=0;
+	    int temp=n;
+	    while(n>=1){
+	    rem=n%10;
+	    sum=sum+(rem*rem*rem);
+	    n=n/10;
+	    }
+	    if(temp==sum){
+	        System.out.println("It is Armstrong number");
+	    }
+	    else{
+	        System.out.println("It is not Armstrong number");
+	    
+	    }
+	    
+	    
+	   
+	}
+}
+
+(12)
+import java.util.*;
+public class Range
+{
+	public static void main(String[] args) {
+	    int max=Integer.MAX_VALUE;
+	    int min=Integer.MIN_VALUE;
+	    System.out.println("Range upper Limit:" +max);
+	    System.out.println("Range Lower Limit:" +min);
+	  
+	    
+	    
+	   
+	}
+}
+
+

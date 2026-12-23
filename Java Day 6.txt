@@ -1,0 +1,384 @@
+(1) Leetcode-1108(Defanged ID address)
+
+import java.util.Scanner;
+public class Strings{
+    public static void main (String[] args){
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter the IPaddress:");
+        String n=sc.next();
+        System.out.println(n.replace(".","[.]"));
+
+    }
+}
+
+(2) Using Parse(Conversion process)
+import java.util.Scanner;
+public class Strings{
+    public static void main (String[] args){
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter a:");
+        String a=sc.next();
+        System.out.println("Enter b:");
+        String b=sc.next();
+        int Ans=Integer.parseInt(a)+Integer.parseInt(b);
+        System.out.println("Anser is: " +Ans);
+        
+    }
+}
+
+(3) String using pre definied functions
+import java.util.Scanner;
+public class Strings{
+    public static void main (String[] args){
+        Scanner sc = new Scanner(System.in);
+        System.out.println(Integer.sum(10,20));
+        System.out.println(Integer.max(10,20));
+        System.out.println(Integer.min(10,20));
+    }
+}
+
+(4) Densed Array Program (Example program)
+import java.util.Scanner;
+public class Strings{
+    public static void main (String[] args){
+        Scanner sc = new Scanner(System.in);
+        int arr[][][]={{{1*1,1*2,1*3},{2*1,2*2,2*3},{3*1,3*2,3*3},{4*1,4*2,4*3}},
+        {{5*1,5*2,5*3},{6*1,6*2,6*3},{7*1,7*2,7*3},{8*1,8*2,8*3}}};
+        System.out.println(arr[1][1][1]);
+        
+        
+    }
+}
+
+(5) compile -javac Strings.java   Run-java Strings Renu Rani Rekka it will return a as a output
+import java.util.Scanner;
+public class Strings{
+    public static void main (String[] args){
+        //Scanner sc = new Scanner(System.in);
+        System.out.println(args[1].charAt(1));
+        
+        
+    }
+}
+
+(6) Example of Autoboxing
+import java.util.Scanner;
+public class Strings{
+    public static void main (String[] args){
+        //Scanner sc = new Scanner(System.in);
+        System.out.print("Auto boxing:");
+        int i=20;
+        Integer a=new Integer(i);
+        System.out.println(a);
+        
+        float f=12.50f;
+        Float f1=new Float(f);
+        System.out.println(f1);
+        
+        char c='H';
+        Character c1=new Character(c);
+        System.out.println(c1);
+        
+    }
+}
+
+
+(7) Example of Auto Unboxing
+
+import java.util.Scanner;
+public class Strings{
+    public static void main (String[] args){
+        //Scanner sc = new Scanner(System.in);
+        System.out.print("Auto Unboxing:");
+        Integer i1=new Integer(15);
+        int i=i1;
+        System.out.println(i);
+        
+        
+        Float f1=new Float(12.5f);
+        float f=f1;
+        System.out.println(f);
+        
+       
+        Character c1=new Character('H');
+        char c=c1;
+        System.out.println(c);
+        
+    }
+}
+
+(8) Narrowing
+import java.util.Scanner;
+public class Strings{
+    public static void main (String[] args){
+        //Scanner sc = new Scanner(System.in);
+        int i=0;
+        long l=0L;
+        float f=0.0f;
+        double d=0.0D;
+        
+        System.out.println("Narrowing");
+        Float f1=new Float("23.50");
+        i=f1.intValue();
+        System.out.println(i);
+        System.out.println("Narrowing 1");
+        Double d2 = new Double("1234.56");
+        l=d2.longValue();
+        System.out.println(l);
+        
+    
+    }
+}
+
+(9)
+error occurring problem
+import java.util.Scanner;
+public class Strings{
+    public static void main (String[] args){
+        //Scanner sc = new Scanner(System.in);
+        Integer i1=new Integer(100);
+        Integer i2=new Integer("100");
+        
+        Float f1=new Float(100.50f);
+        Float f2=new Float("100.50");
+        Float f3=new Float(100.50d);
+        
+        Double d1=new Double(100.50);
+        Double d2=new Double("100.50d");
+        
+        Character c1=new Character('H');
+        Character c2=new Character("Harinisree");
+    
+    }
+}
+
+Compile Time Errors:
+1. Missing semicolon.
+2. Missing brackets in classes or methods.
+3. Missing double quotes in strings.
+4. Use of undeclared variables.
+5. Incompatible types in assignments/initialization.
+6. Bad reference to objects.
+7. Use of = in place of ==operator.
+8. An attempt to access a nonexisting file(FileNotFoundException).
+
+II.Run-time Error:
+ Sometimes a program may compile successfully creating the .clas file but may not run properly.
+Such programs may produce wrong results due to wrong logic. 
+1. Dividing by zero(ArithmeticException).
+2. Accessing an element that is out of bounds of an array (ArrayIndexOutOfBoundsException).
+3. Trying to store a value an array of an incompatible class or type(ArrayStoreException).
+4. Passing a parameter that is not a valid range or value for a method.
+5. Converting invalid string to a number.*/
+
+
+(10) Exception Handling
+
+import java.util.Scanner;
+public class ExceptionHandling{
+    public static void main (String[] args){
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter NO:");
+        int a= sc.nextInt();
+        try{
+            int c=a/0;
+            System.out.println("Ans1:"+c);
+            
+        }
+        catch(Exception ex){
+            System.out.println(ex.getMessage());
+            int c=a/2;
+            System.out.println("Ans2:"+c);
+            
+        }
+        System.out.println("Hello.......");
+        
+    
+    }
+}
+
+(11)
+import java.util.Scanner;
+public class ExceptionHandling{
+    public static void main (String[] args){
+        Scanner sc = new Scanner(System.in);
+        int invalid=0,valid=0,num;
+        for(int i=0;i<args.length;i++){
+            try{
+                num=Integer.parseInt(args[i]);
+                valid++;
+            }
+            catch(Exception ex){
+                invalid++;
+                continue;
+            }
+        }
+        System.out.println("Valid Numbers:"+valid);
+         System.out.println("Invalid Numbers:"+invalid);
+    
+    }
+}
+ 
+
+(12) Multiple catch block
+
+import java.util.Scanner;
+public class ExceptionHandling{
+    public static void main (String[] args){
+        Scanner sc = new Scanner(System.in);
+        try{
+            int arr[]={10,5};
+            int b=5;
+            int c=arr[0]/(arr[1]-b);
+            System.out.println("c is:"+c);
+        }
+        catch(ArrayIndexOutOfBoundsException e){
+            System.out.println("Indexxx Error");
+        }
+        catch(ArithmeticException ex){
+            System.out.println("Divide by Zeroooo error");
+        }
+    
+    }
+}
+
+(13) Exception Handling using finally block
+import java.util.Scanner;
+public class ExceptionHandling{
+    public static void main (String[] args){
+        Scanner sc = new Scanner(System.in);
+        try{
+            int a=10;
+            int b=5;
+            int c=a/b;
+            System.out.println("c is:"+c);
+        }
+        catch(ArrayIndexOutOfBoundsException e){
+            System.out.println("Indexxx Error");
+        }
+        catch(ArithmeticException ex){
+            System.out.println("Divide by Zeroooo error");
+        }
+        finally{
+             System.out.println("After Catch Block");
+            
+        }
+    
+    }
+}
+ 
+
+Rules for Understanding a finally Block
+If method returns a value and also has try, catch and finally blocks in it, then following two rules need to follow.
+1) If finally block returns a value then try and catch blocks may or may not return a value.
+
+2) If finally block does not return a value then both try and catch blocks must return a value.
+
+-> If try-catch-finally blocks are returning a value according to above rules, then you should not keep any statements after finally block. Because they become unreachable and in Java.
+
+-> finally block overrides any return values from try and catch blocks.
+
+
+(14) example of use of Finally Block
+
+import java.util.Scanner;
+public class Main
+{
+    static int meth(){
+        try{
+            return 1;
+        }
+        catch(Exception e){
+            return 2;
+        }
+        finally{
+            return 3;
+        }
+    }
+public static void main(String[] args) {
+           int ans =meth();System.out.println(ans);
+}
+}
+
+(15) example of throw keyword
+import java.util.Scanner;
+public class ExceptionHandling{
+    public static void main (String[] args){
+        Scanner sc = new Scanner(System.in);
+        try{
+            int age=25;
+            if(age>=120){
+                throw new Exception("Invalid Ageeee....");
+            }
+            else{
+                System.out.println("Valid Age");
+            }
+        }
+        catch(Exception ex){
+            System.out.println(ex.getMessage());
+        }
+    
+    }
+}
+
+(16) User defined Exception
+
+import java.util.Scanner;
+class NGPException extends Exception{
+    public NGPException(String msg){
+        super(msg);
+    }
+}
+public class ExceptionHandling{
+    public static void main (String[] args){
+        try{
+            int age=125;
+            if(age>=120){
+                throw new NGPException("Check vote Age...");
+            }
+            else{
+                System.out.println("Valid Age");
+            }
+        }
+        catch(NGPException ex){
+            System.out.println(ex.getMessage());
+        }
+    
+    }
+}
+ 
+
+(17)
+import java.util.Scanner;
+public class Characters {
+	public static void main (String[] args) {
+		char c='A';
+		System.out.println(c-'0');
+		 c='a';
+		System.out.println(c-'0');
+		 c='1';
+		System.out.println(c-'0');
+		 c='A';
+		System.out.println(c-'B');
+		 c='a';
+        System.out.println(c-'C');
+
+	}
+}
+
+Leetcode-415
+StringBuilder sb = new StringBuilder();
+		int i=num1.length()-1;
+		int j=num2.length()-1;
+		int c=0;
+		while(i>0 || j>0 || c>0){
+		    int v1=i>0?num1.charAt(i--)-'0':0;
+		    int v1=j>0?num2.charAt(j--)-'0':0;
+		    int sum=v1+v2+c;
+		    sb.append(sum%10);
+		    c=sum/10;
+		}
+		return sb.reverse().toString();
+
+
+

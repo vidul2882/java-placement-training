@@ -1,0 +1,216 @@
+(1) Address
+
+import java.util.*;
+class Emp{
+    
+}
+public class Main
+{
+	public static void main(String[] args) {
+	    //Scanner sc = new Scanner(System.in);
+		Emp e=new Emp();
+		System.out.println(e);
+		Emp e1=new Emp();
+		System.out.println(e1);
+	}
+}
+
+
+(2) Stack and Heap Example Program
+
+import java.util.*;
+class Emp{
+    int empno=4019;
+    String ename="Harinisree";
+    
+}
+public class Main
+{
+	public static void main(String[] args) {
+	    //Scanner sc = new Scanner(System.in);
+		Emp e=new Emp();
+		System.out.println(e);
+		System.out.println(e.empno);
+		System.out.println(e.ename);
+		System.out.println(e);
+		System.out.println(new Emp().empno);
+		System.out.println(new Emp().ename);
+		System.out.println(new Emp());
+		System.out.println(new Emp());
+	}
+}
+
+
+(3) Types of Constructor
+
+import java.util.*;
+class Emp{
+    int empno=4019;
+    String ename="Harinisree";
+    
+
+public Emp(){
+    System.out.println("From Default Constructor");
+}
+public Emp(int empno,String ename){
+    this.empno=empno;
+    this.ename=ename;
+}
+void display(){
+    System.out.println(empno);
+    System.out.println(ename);
+}
+}
+public class Main
+{
+	public static void main(String[] args) {
+	    //Scanner sc = new Scanner(System.in);
+		Emp e=new Emp();
+		e=new Emp(4019,"Harinisree");
+		e.display();
+	}
+}
+
+
+(4) Static Example Program
+
+class Main{
+    static int i=0;
+    static void method()//user static method {
+        System.out.println("i is:"+i);
+    }
+    static{
+        System.out.println("Static block");
+    }
+    public static void main (String[] args){
+        method();
+    }
+}
+
+
+(5) to find the Default value of int,float,double
+
+class Main{
+    static int i;
+    static float a;
+    static double b;
+    
+    public static void main (String[] args){
+        System.out.println("Default i Value:" +i);
+        System.out.println("Default a Value:" +a);
+        System.out.println("Default b Value:" +b);
+    }
+}
+
+
+(6)
+
+class Emp{
+         String ename;
+         int eno;
+         public Emp(){
+             this(4019,"Harninsree");
+             System.out.println("From default constructor");
+         }
+         public Emp(int eno,String ename){
+             this(800000);
+             System.out.println("Emp No:"+eno);
+             System.out.println("Emp Name:"+ename);
+             
+         }
+         public Emp(int sal){
+             System.out.println("Emp Salary:"+sal);
+            
+             
+         }
+        
+    
+}
+class Main{
+    public static void main (String[] args){
+        Emp e=new Emp();
+    }
+        
+}
+
+
+(7)ATM Constructor
+
+static int n,P=0;
+
+static void options()
+{
+System.out.println("\n\t Select One Option : \n\t 1. Deposit \n\t 2. Withdraw  \n\t 3. Balance \n\t 4. Quit");
+Scanner sc=new Scanner(System.in);
+n=sc.nextInt();
+
+if(n==1)
+{
+System.out.print("\nEnter Amount to Deposit  :  ");
+P=sc.nextInt();
+d=new ATM(P,'D');
+options();
+}
+else if(n==2)
+{
+System.out.print("\nEnter Amount to Withdraw : ");
+P=sc.nextInt();
+d=new ATM(P,'W');
+options();
+}
+
+else if(n==3)
+{
+d=new ATM('B');
+options();
+}
+
+else if(n==4)
+{
+System.exit(0);
+}
+}
+
+public static void main(String args[])
+{
+ATM d;
+Scanner sc=new Scanner(System.in);
+
+d=new ATM();
+
+System.out.print("\nEnter Principle Amount  : ");
+P=sc.nextInt();
+d=new ATM(P);
+
+options();
+}
+}
+
+(8) Example for Copy Constructor
+
+import java.util.*;
+class Emp{
+    String ename;
+    int sal;
+    public Emp(String ename,int sal){
+        this.ename=ename;
+        this.sal=sal;
+    }
+    public Emp(Emp obj){
+        ename="Miss."+obj.ename;
+        sal=obj.sal+5000;
+    }
+    void showData(){
+        System.out.println("Emp Name:"+ename);
+        System.out.println("Salary:"+sal);
+    }
+        
+}
+public class Main{
+    public static void main (String[]args){
+        Emp e1=new Emp("Harinisree",800000);
+        e1.showData();
+        Emp e2=new Emp(e1);
+        e2.showData();
+    } 
+}

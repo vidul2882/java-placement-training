@@ -1,0 +1,214 @@
+(1) Interface instead of Multiple Inheritance
+
+interface Calculation{
+    public int salcal(int sal);
+}
+class Emp implements Calculation{
+    public int salcal(int sal){
+        return sal+(sal*50/100);
+    }
+}
+class Manager implements Calculation{
+    public int salcal(int sal){
+        return sal+(sal*20/100);
+    }
+}
+class Main{
+    public static void main(String[] args){
+        Calculation c;
+        Emp e=new Emp();
+        Manager m=new Manager();
+        c=e;
+        System.out.println("Salary:"+c.salcal(800000));
+        c=m;
+        System.out.println("Salary:"+c.salcal(900000));
+        
+    }
+}
+
+(2)Student Result using Interface
+
+class student
+{
+int rollnumber;
+void getnumber(int n)
+{
+rollnumber=n;
+}
+void putnumber()
+{
+System.out.println("Roll Number : "+rollnumber);
+}
+}
+class Test extends student
+{
+float part1,part2;
+void getmarks(float m1,float m2)
+{
+part1=m1;
+part2=m2;
+}
+void putmarks()
+{
+System.out.println("Mark obtained");
+System.out.println("Part 1 = "+part1);
+System.out.println("Part 2 = "+part2);
+}
+}
+interface Sports
+{
+float sportwt=6.0F;
+//void putwt();
+}
+class Result extends Test implements Sports
+{
+float total;
+public void putwt()//method Declarartion
+{
+System.out.println("Sport Wt = "+sportwt);
+}
+void display()
+{
+total=part1+part2+sportwt;
+putnumber();
+putmarks();
+putwt();
+System.out.println("Total Score = "+total);
+}
+}
+
+class Main
+{
+public static void main(String  args[])
+{
+Result stu1=new Result();
+stu1.getnumber(1234);
+stu1.getmarks(27.5F,33.0F);
+stu1.display();
+}
+}
+
+
+(3) Class Implementation from two Interface
+
+interface Addition
+{
+	int sum(int a,int b);
+}
+interface Subtraction
+{
+	int sub(int a,int b);
+}
+class Emp implements Addition, Subtraction
+{
+	public int sum(int a,int b)
+	{
+		return a+b;
+	}
+	
+	public int sub(int a,int b)
+	{
+		return a-b;
+	}
+}
+class Manager implements Addition, Subtraction
+{
+	public int sum(int a,int b)
+	{
+		return a+b+500;
+	}
+	public int sub(int a,int b)
+	{
+		return a-b-200;
+	}
+}
+
+class Main
+{
+	public static void main(String  args[])
+	{
+	    Emp e=new Emp();
+	    System.out.println(e.sum(10,5));
+	    System.out.println(e.sub(10,5));
+	    Manager m=new Manager();
+	    System.out.println(m.sum(5,6));
+	    System.out.println(m.sub(5,6));
+
+	}
+}
+
+(4)Functional Interface using Lambda Expression
+
+@FunctionalInterface
+
+interface print{
+    public int math(int a);
+}
+class Main{
+    public static void main(String[] args){
+        print p=(num)->num+10;
+        System.out.println("Ans:"+p.math(10));
+    }
+}
+
+(5)Functional Interface with more than 1 class
+
+
+@FunctionalInterface
+
+interface StringConcate{
+    public String con(String a,String b);
+}
+class MyClass1{
+    void display(){
+    StringConcate s=(s1,s2)->s1+s2;
+    System.out.println("Ans:"+s.con("Hello...","World"));
+    }
+}
+class MyClass2{
+    void display(){
+    StringConcate s=(s1,s2)->"Ms."+s1+s2;
+    System.out.println("Ans:"+s.con("Hello...","World"));
+    }
+}
+class Main{
+    public static void main(String[] args){
+       MyClass1 m1=new MyClass1();
+       MyClass2 m2=new MyClass2();
+       m1.display();
+       m2.display();
+    }
+}
+
+(6)Interface with Default Method Implementation
+
+interface Test{
+    void meth();//Method Declaration
+    default void meth1()//Default Method Implementation
+
+     {
+        System.out.println("From Default Method");
+    }
+}
+class Emp implements Test{
+    public void meth(){
+        System.out.println("From interface method");
+    }
+}
+class Main{
+    public static void main(String[] args){
+       Test t;
+       Emp e=new Emp();
+       t=e;
+       t.meth();
+       t.meth1();
+    }
+       
+        
+    }
+
+
+
+
+
+

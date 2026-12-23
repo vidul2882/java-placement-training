@@ -1,0 +1,289 @@
+(1) Hallow Pattern
+import java.util.*;
+class Patterns{
+public static void main(String args[]){
+    Scanner sc = new Scanner(System.in);
+    System.out.print("Enter No:");
+    int no=sc.nextInt();
+    for(int i=1;i<=no;i++){
+        for(int j=1;j<=no;j++){
+            if(i==1 || j==1 || i==no || j==no){
+            System.out.print("*");
+        }
+        else{
+            System.out.print(" ");
+        }
+        }
+        System.out.println();
+    }
+    }
+}
+
+(2) X Pattern
+import java.util.*;
+class Patterns{
+public static void main(String args[]){
+    Scanner sc = new Scanner(System.in);
+    System.out.print("Enter No:");
+    int no=sc.nextInt();
+    for(int i=1;i<=no;i++){
+        for(int j=1;j<=no;j++){
+            if(i==j || (i+j)==no+1){
+            System.out.print("*");
+        }
+        else{
+            System.out.print(" ");
+        }
+        }
+        System.out.println();
+    }
+    }
+}
+
+(3) Alapbets Pattern
+import java.util.*;
+class Patterns{
+public static void main(String args[]){
+    Scanner sc = new Scanner(System.in);
+    System.out.print("Enter No:");
+    int no=sc.nextInt();
+    for(int i=1;i<=no;i++){
+        int a=65;
+        for(int j=1;j<=i;j++){
+            System.out.print((char) a+" ");
+            a++;
+        }
+        System.out.println();
+    }
+}
+}
+
+(4) Continoua Alapbets Pattern
+import java.util.*;
+class Patterns{
+public static void main(String args[]){
+    Scanner sc = new Scanner(System.in);
+    System.out.print("Enter No:");
+    int no=sc.nextInt();
+    int a=65;
+    for(int i=1;i<=no;i++){
+        for(int j=1;j<=i;j++){
+            
+            System.out.print((char)a++ + " ");
+        }
+        System.out.println();
+    }
+}
+}
+
+(5) Alaphbets1
+import java.util.*;
+class Patterns{
+public static void main(String args[]){
+    Scanner sc = new Scanner(System.in);                      
+    System.out.print("Enter No:");
+    int no=sc.nextInt();
+    int a=65;
+    for(int i=1;i<=no;i++){
+        for(int j=1;j<=i;j++){
+            
+            System.out.print((char)a + " ");
+        }a++;
+        System.out.println();
+    }
+}
+}
+
+(6)Pascal Triangle
+import java.util.*;
+class Pascal{
+public static void main(String args[]){
+    Scanner sc = new Scanner(System.in);
+    System.out.print("Enter No:");
+    int no=sc.nextInt();
+    int c=1;
+    for(int i=0;i<no;i++){
+        for(int j=0;j<=i;j++){
+            if(j==0){
+                c=1;
+            }
+            else{
+                c=c*(i-j+1)/j;
+            }
+            
+            System.out.print(c + " ");
+        }
+        System.out.println();
+    }
+}
+}
+
+
+(7) One Dim Array
+import java.util.*;
+class Array{
+public static void main(String args[]){
+    Scanner sc = new Scanner(System.in);
+    System.out.print("Enter No:");
+    int no=sc.nextInt();
+    int arr[]=new int[no];
+    for(int i=0;i<no;i++){
+        System.out.print("Enter Element in"+i+" :");
+        arr[i]=sc.nextInt();
+        }
+        for(int i=0;i<no;i++){
+             System.out.print(+arr[i]+" ");
+            
+        }
+        
+}
+}
+
+(8) Two Dim Array
+import java.util.*;
+class Array{
+public static void main(String args[]){
+    Scanner sc = new Scanner(System.in);
+    System.out.print("Enter No:");
+    int no=sc.nextInt();
+    int a=1;
+    int arr[][]=new int[no][no];
+    for(int i=0;i<no;i++){
+        for(int j=0;j<no;j++){
+            arr[i][j]=a++;
+            System.out.print(arr[i][j] + " ");
+            
+        }
+        System.out.println(" ");
+        
+        }
+        
+}
+}
+
+(9) Three dim Array
+import java.util.*;
+class Array{
+public static void main(String args[]){
+    Scanner sc = new Scanner(System.in);
+    System.out.print("Enter No:");
+    int no=sc.nextInt();
+    int a=1;
+    int arr[][][]=new int[no][no][no];
+    for(int i=0;i<no;i++){
+         System.out.println(" Matrix "+i);
+        for(int j=0;j<no;j++){
+            for(int k=0;k<no;k++){
+            arr[i][j][k]=a++;
+            System.out.print(arr[i][j][k] + " ");
+            }
+             System.out.println(" ");
+        }
+        
+        
+        }
+        
+}
+}
+
+(10)
+import java.util.Scanner;
+class Array
+{
+public static void main(String args[]){
+    Scanner sc = new Scanner(System.in);
+    System.out.println("Enter no:");
+    int no = sc.nextInt();
+    int a=10;
+   
+    int arr1[][][]=new int[no][no][no];
+    int arr2[][][]=new int[no][no][no];
+    int arr3[][][]=new int[no][no][no];
+   for(int i = 0; i<no;i++){
+       System.out.println("Matrix"+i);
+       for(int j =0;j<no;j++){
+           for(int k =0;k<no;k++ ){
+           arr1[i][j][k]=a;
+           arr2[i][j][k] =arr1[i][j][k];
+           arr3[i][j][k]=  arr1[i][j][k]+arr2[i][j][k];
+           a=a+10;
+           System.out.print(arr3[i][j][k]+ " ");
+       }
+     
+        System.out.println(" ");
+       }
+   
+    System.out.println(" ");
+ 
+   }
+   
+}
+   
+}
+
+(11)
+import java.util.Scanner;
+class Array
+{
+public static void main(String args[]){
+    Scanner sc = new Scanner(System.in);
+    System.out.println("Enter no:");
+    int no = sc.nextInt();
+    int a;
+    int arr[][]=new int[no][];
+   for(int i = 0; i<no;i++){
+       System.out.println("Enter Col"+i+"Size:");
+       arr[i]=new int[sc.nextInt()];
+   }
+   for(int i=0;i<no;i++){
+       a=101;
+       for(int j=0;j<arr[i].length;j++){
+           arr[i][j]=a++;
+           System.out.print(arr[i][j]+" ");
+       }
+       System.out.println();
+   }
+   
+}
+   
+}
+
+(12) Jagged Array
+import java.util.Scanner;
+class Array
+{
+public static void main(String args[]){
+   
+    int d1[]={101,102,103,104,105,106,107,108,109,110};
+    int d2[]={101,102,103,104,105};
+    int d3[]={101,102,103};
+    int twodim[][]={d1,d2,d3};
+     
+   for(int i=0;i<twodim.length;i++){
+       
+       for(int j=0;j<twodim[i].length;j++){
+           
+           System.out.print(twodim[i][j]+" ");
+       }
+       System.out.println();
+   }
+   
+}
+   
+}
+(13) Sorted Arrray using predefined function
+import java.util.*;
+class Array
+{
+public static void main(String args[]){
+   
+    int d1[]={7,1,3,2,0,6};
+    Arrays.sort(d1);
+    for(int i:d1){
+        System.out.print(i+" ");
+    }
+    
+   
+}
+   
+}

@@ -1,0 +1,222 @@
+(1) Streams 
+
+import java.util.*;
+public class Streams
+{
+	public static void main(String[] args) {
+		Scanner sc = new Scanner (System.in);
+		int arr[] ={10,20,30,40,50};
+		Arrays.stream(arr).forEach(System.out::println);
+	}
+}
+
+(2) Generate Numbers dynamically
+
+import java.util.*;
+import java.util.stream.IntStream;;
+public class Streams
+{
+	public static void main(String[] args) {
+		Scanner sc = new Scanner (System.in);
+		int arr[] =IntStream.range(1,50).toArray();
+		System.out.println(Arrays.toString(arr));
+	}
+}
+
+(3)Generate even and odd  Numbers dynamically
+
+import java.util.*;
+import java.util.stream.IntStream;;
+public class Streams
+{
+	public static void main(String[] args) {
+		Scanner sc = new Scanner (System.in);
+		int arr[] =IntStream.range(1,51).toArray();
+		int res[]=Arrays.stream(arr).filter(n->n%2==0).toArray();
+                int odd[]=Arrays.stream(arr).filter(n->n%2==0).toArray();
+                System.out.println(Arrays.toString(res));
+		System.out.println(Arrays.toString(odd));
+	}
+}
+
+(4)Generate sum and maximum  Numbers dynamically
+
+
+import java.util.*;
+import java.util.stream.IntStream;;
+public class Streams
+{
+	public static void main(String[] args) {
+		Scanner sc = new Scanner (System.in);
+		System.out.println("Sum is:" +Arrays.stream(IntStream.range(1,10).toArray()).sum());
+		System.out.println("Max is:" +Arrays.stream(IntStream.range(1,50).toArray()).max().getAsInt());
+		
+		
+	}
+}
+
+For Mapping:
+
+• filter(Predicate<T>):  
+	• distinct():  
+	• limit(long maxSize):  
+	• skip(long n): 
+	 
+• Mapping & Transforming.
+	• map(Function<T, R>):
+
+
+(5)
+
+import java.util.*;
+import java.util.stream.IntStream;;
+public class Streams
+{
+	public static void main(String[] args) {
+		Scanner sc = new Scanner (System.in);
+		int[] arr={2,3,4,5,6};
+		Arrays.stream(arr).map(n->n*n).forEach(System.out::println);
+		
+		
+	}
+}
+
+
+(6)
+
+import java.util.*;
+import java.util.stream.IntStream;;
+public class Streams
+{
+	public static void main(String[] args) {
+		Scanner sc = new Scanner (System.in);
+		int[] arr=IntStream.range(1,51).toArray();
+		int res[]=Arrays.stream(arr).filter(n->n>20).toArray();
+		System.out.println(Arrays.toString(res));
+	    
+	}
+}
+
+(7) Conversion of negative numbers into positive numbers
+
+import java.util.*;
+import java.util.stream.IntStream;;
+public class Streams
+{
+	public static void main(String[] args) {
+		Scanner sc = new Scanner (System.in);
+		int[] arr={-50,-10,5,-4,-7};
+		Arrays.stream(arr).map(n-> Math.abs(n)).forEach(e->System.out.print(e+" "));
+	    
+	}
+}
+
+(8)Distinct Elements
+
+import java.util.*;
+import java.util.stream.IntStream;;
+public class Streams
+{
+	public static void main(String[] args) {
+		Scanner sc = new Scanner (System.in);
+		int[] arr={-50,-10,-50,5,1};
+		Arrays.stream(arr).distinct().forEach(e->System.out.print(e+" "));
+	    
+	}
+}
+
+
+(9) Oops Concept
+
+import java.util.*;
+class Emp{
+    void display(){
+        System.out.println("From Method");
+    }
+}
+class Oops{
+    public static void main (String[]args){
+        Emp e=new Emp();
+        e.display();
+    }
+}
+
+(10) Employee Details
+
+import java.util.*;
+class Emp{
+    int eno,sal;
+    String ename;
+    void input(int e,int s,String na){
+        eno=e;
+        sal=s;
+        ename=na;
+    }
+    void display(){
+        System.out.println("Emp No:"+eno);
+        System.out.println("Emp sal:"+sal);
+        System.out.println("Emp Name:"+ename);
+    }
+}
+class Oops{
+    public static void main (String[]args){
+        Emp e=new Emp();
+        e.input(4019,300000,"Harinisree");
+        e.display();
+    }
+}
+
+(11) Multiple Employee Details using For Loop
+
+import java.util.*;
+class Emp{
+    int eno,sal;
+    String ename;
+    void input(int e,int s,String na){
+        eno=e;
+        sal=s;
+        ename=na;
+    }
+    void display(){
+        System.out.println("Emp No:"+eno);
+        System.out.println("Emp sal:"+sal);
+        System.out.println("Emp Name:"+ename);
+    }
+}
+class Oops{
+    public static void main (String[]args){
+        Scanner sc=new Scanner(System.in);
+        System.out.print("Enter No:");
+        int no=sc.nextInt();
+        sc.nextLine();
+        Emp e[]=new Emp[no];
+        for(int i=0;i<no;i++){
+        System.out.print("Enter Name:");
+        String name=sc.nextLine();
+        System.out.print("Enter Regno:");
+        int r=sc.nextInt();
+        System.out.print("Enter Salary:");
+        int s=sc.nextInt();
+        e[i]=new Emp();
+        e[i].input(r,s,name);
+        sc.nextLine();
+        }
+        for(int i=0;i<no;i++){
+            e[i].display();
+        }
+        
+    }
+}
+
+
+(12)String Example using concat
+import java.util.Scanner;
+class Strings{
+    public static void main (String[] args) {
+        String s="NGP";
+        System.out.println(s);
+        s.concat("Coimbatore");
+        System.out.println(s);
+    
+    }
+}
