@@ -1,0 +1,155 @@
+Bitwise Example:
+class Main 
+{
+    public static void main (String[] args) {
+    int a=60; /* 0011 1100   */
+    int b=13; /* 0000 1101   */
+    int c;
+    c=a&b;
+    System.out.print("Ans is : "+c);
+    c=a|b;
+    System.out.print("Ans is : "+c);
+    c=a^b;
+    System.out.print("Ans is : "+c);
+    c=~a;
+    System.out.print("Ans is : "+c);
+ }
+}
+-------------------------
+231. Power of Two [Easy]
+class Solution {
+    public boolean isPowerOfTwo(int n) {
+      //System.out.println("Ans : " + (n&(n-1)));
+        return n>0 && (n&(n-1))==0;
+    }
+}
+-------------------------
+
+//Example - O(1) - Constant time
+class Main
+{
+static void meth(int[] nums)
+{
+System.out.println(nums[3]);
+}
+public static void main(String args[])
+{
+int[] nums={10,20,30,40,50,60,70};
+meth(nums);
+}  
+}
+
+----------------------------
+
+//Example - O(n) - Linear time
+class Main
+{
+static void meth(int[] nums)
+{
+for(int i = 0 i<nums.length;i++)
+System.out.print(nums[i]);
+}
+public static void main(String args[])
+{
+int[] nums={10,20,30,40,50,60,70}; meth(nums);
+}
+}
+
+---------------------------
+
+//Example - O(log n) - Logarithmic time
+class Main
+{
+I
+static void meth(int num)
+{
+int cnt=0;
+while(num>1)
+{
+num=num/2;
+cnt++;
+" System.out.println("Step "+ cnt + -> num = " + num);
+}
+}
+public static void main(String args[])
+{
+meth(16);
+}
+}
+
+----------------------------
+
+/*Traverse array once using a single loop.
+Explanation:
+Time grows directly with number of elements. */
+One line difference :
+O(n) - Checks every elements
+O(log n) - reduces the problem by half each time
+
+---------------------------
+
+//Example - O(n log n) - Log-Linear time
+class Main
+{
+static void meth(int num)
+{
+for(int i = 1 i<=num;i++) // O(n)
+{
+int n=i;
+int cnt=0;
+while(n>=1) // O(log n)
+{
+n = n / 2
+cnt++;
+System.out.println("i = " + i + " | Step "+ cnt + " -> n = " + n);
+}
+}
+}
+public static void main(String args[])
+{
+meth(16);
+}
+}
+
+-----------------------------
+
+//Example - O(n^2) - Quadratic time
+class Main
+{
+static void meth (int[] nums)
+{
+for(int i:nums)
+{
+for(int j:nums)
+{
+System.out.print("i = " + i + " | j = "+ j);
+}
+System.out.println();
+}
+}
+public static void main(String args[])
+{
+int nums[]={1,2,3,4,5};
+meth(nums);
+}}
+
+-----------------------------
+
+//Example - O(2^n) - Exponential time
+class Main
+{
+static int meth(int n)
+{
+if(n <= 1) return n;
+return meth(n-1)+meth(n-2);
+}
+public static void main(String args[])
+{
+System.out.println(meth(5));
+}}
+// We will Explore in dynamic programming
+//Algorithm
+
+-----------------------------
+
+
