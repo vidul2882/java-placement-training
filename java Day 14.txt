@@ -1,0 +1,233 @@
+check whether it contains character or number 
+
+
+class Main {
+    public static void main(String[] args) {
+        String s="123A45";
+        if(s.matches("[0-9]+"))
+            System.out.println("Only numbers");
+        else
+            System.out.println("Contains characters or symbols");
+    }
+}
+
+
+---------------------------------------------------------------
+
+
+class Main {
+    public static void main(String[] args) {
+        String s="Ngp";
+        if(s.matches("[a-zA-Z]+"))
+            System.out.println("Only characters");
+        else
+            System.out.println("Invalid");
+    }
+}
+
+
+---------------------------------------------------------------
+
+
+valid or invalid mob number 
+
+
+class Main {
+    public static void main(String[] args) {
+        String s="9123456789";
+        if(s.matches("[0-9]{10}"))
+            System.out.println("Valid mob no");
+        else
+            System.out.println("Invalid mob no");
+    }
+}
+
+
+--------------------------------------------------------------
+
+
+valid pass or not 
+
+
+class Main {
+    public static void main(String[] args) {
+        String pass="Ngp12345";
+        String pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d).{8,}$";
+        
+        if(pass.matches(pattern))
+            System.out.println("Valid password");
+        else
+            System.out.println("Invalid password");
+    }
+}
+
+
+-----------------------------------------------------------
+
+
+Enum order details
+
+
+
+enum OrderStatus{
+    PLACED(101),SHIPPED(102),DELIVERED(103),CANCELLED(104);
+    int value;
+    OrderStatus(int value){
+        this.value=value;
+    }
+    int getValue(){
+        return value;
+    }
+}
+class Main {
+    public static void main(String[] args) {
+        OrderStatus s=OrderStatus.SHIPPED;
+        switch(s){
+            case PLACED:
+                System.out.println("Order Placed "+s.getValue());
+                break;
+            case SHIPPED: 
+                System.out.println("Order Shipped "+s.getValue());
+                break;
+            case DELIVERED:
+                System.out.println("Order Delivered "+s.getValue());
+                break;
+            case CANCELLED:
+                System.out.println("Order Cancelled "+s.getValue());
+                break;
+        }
+    }
+}
+
+
+
+----------------------------------------------------------------
+
+
+file handling 
+
+
+import java.io.*;
+class Main
+{
+public static void main(String args[])
+{
+File inFile=new File("Stu.txt");
+File outFile=new File("darshan.txt");
+try
+{
+FileReader ins=new FileReader(inFile);
+FileWriter outs=new FileWriter(outFile);
+int ch;
+while((ch=ins.read())!= -1)
+{
+outs.write((char)ch + "*");
+}
+ins.close();
+outs.close();
+}
+catch(Exception ex)
+{}
+System.out.println("Done");
+}
+}
+
+
+
+-------------------------------------------------------
+
+
+
+import java.io.*;
+class Main
+{
+public static void main(String args[])
+{
+try
+{
+FileInputStream inFile=new FileInputStream("Main.java");
+int b;
+while((b=inFile.read())!= -1)
+{
+System.out.print((char)b);
+}
+inFile.close();
+}
+catch(Exception ex)
+{}
+System.out.println("Done");
+}
+}
+
+
+
+----------------------------------------------------------
+
+
+system hardware storage identifier
+
+
+import java.io.*;
+import javax.swing.filechooser.FileSystemView;
+class Main
+{
+    public static void main(String args[])
+    {
+try
+{
+FileSystemView fsv=FileSystemView.getFileSystemView();
+File[] drives=File.listRoots();
+
+if(drives.length>0 && drives!=null)
+{
+for(File drive:drives)
+{
+System.out.println("-----------------");
+System.out.println("Drive Name : " + drive);
+System.out.println("Type of Drive : " + fsv.getSystemTypeDescription(drive));
+System.out.println(" Total Space : " + drive.getTotalSpace()/(1024*1024*1024)+ " GB");
+
+System.out.println(" Free Space : " + drive.getFreeSpace()/(1024*1024*1024) + " GB");
+System.out.println(" Usable Space : " + drive.getUsableSpace()/(1024*1024*1024) + " GB");
+}
+}
+}
+catch(Exception e) {}
+}
+}
+
+
+
+
+-----------------------------------------------------------------
+
+
+import java.io.File;
+class Main
+{
+public static void main(String args[])
+{
+try
+{
+File folder=new File("C:\\NGP");
+File[] files=folder.listFiles();
+for(File f:files)
+{
+if(f.isFile())
+System.out.println("File: "+f.getName());
+else if(f.isDirectory())
+System.out.println("Folder: "+f.getName());
+}
+}
+catch(Exception e) {}
+}}
+
+
+----------------------------------------------------------------
+
+
+
+
+
+
+
